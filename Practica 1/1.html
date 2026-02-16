@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Práctica 1</title>
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .caja {
+            background-color: hsl(59, 100%, 85%);
+            padding: 20px;
+            max-width: 400px;  
+            width: 100%;      
+            margin: auto;      
+            border-radius: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+        }
+
+        .resultado {
+            margin-top: 15px;
+            background-color: #73c7f5;
+            padding: 10px;
+        }
+
+        .error {
+            color: red;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="caja">
+        <h2>Formulario</h2>
+
+        <label>Nombre:</label><br>
+        <input type="text" id="nombre"><br><br>
+
+        <label>Edad:</label><br>
+        <input type="number" id="edad"><br><br>
+
+        <label>Correo:</label><br>
+        <input type="text" id="correo"><br><br>
+
+        <label>Ciudad:</label><br>
+        <input type="text" id="ciudad"><br><br>
+
+        <label>Carrera:</label><br>
+        <input type="text" id="carrera"><br><br>
+
+        <label>Semestre:</label><br>
+        <input type="number" id="semestre"><br><br>
+
+        <button onclick="mostrarDatos()">Mostrar Datos</button>
+        <button onclick="borrarDatos()">Borrar</button>
+
+        <p class="error" id="mensaje"></p>
+
+        <div class="resultado" id="resultado"></div>
+    </div>
+
+    <script>
+
+        function mostrarDatos() {
+
+            let nombre = document.getElementById("nombre").value;
+            let edad = document.getElementById("edad").value;
+            let correo = document.getElementById("correo").value;
+            let ciudad = document.getElementById("ciudad").value;
+            let carrera = document.getElementById("carrera").value;
+            let semestre = document.getElementById("semestre").value;
+
+            console.log(nombre, edad, correo, ciudad, carrera, semestre);
+
+            if (nombre == "" || edad == "" || correo == "" || ciudad == "" || carrera == "" || semestre == "") {
+                
+                document.getElementById("mensaje").innerHTML = "Todos los campos son obligatorios.";
+                document.getElementById("resultado").innerHTML = "";
+
+            } else {
+
+                document.getElementById("mensaje").innerHTML = "";
+
+                document.getElementById("resultado").innerHTML =
+                    "<b>Datos Registrados:</b><br><br>" +
+                    "Nombre: " + nombre + "<br>" +
+                    "Edad: " + edad + "<br>" +
+                    "Correo: " + correo + "<br>" +
+                    "Ciudad: " + ciudad + "<br>" +
+                    "Carrera: " + carrera + "<br>" +
+                    "Semestre: " + semestre;
+            }
+        }
+
+        function borrarDatos() {
+
+            document.getElementById("resultado").innerHTML = "";
+            document.getElementById("mensaje").innerHTML = "";
+
+        }
+
+    </script>
+</body>
+</html>
